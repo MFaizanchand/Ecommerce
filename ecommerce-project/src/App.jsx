@@ -1,17 +1,15 @@
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
-import './App.css'
-import HomePage from './Pages/HomePage'
 
+import "./App.css";
+import HomePage from "./Pages/HomePage";
+import { Route, Routes } from "react-router";
 function App() {
-  
-
   return (
-    <>
-      <HomePage/>  
-           </>
-  )
+    <Routes>
+      <Route>
+        <Route index element={<HomePage />} />
+        <Route path="checkout" element={<div>TEst </div>} />
+      </Route>
+    </Routes>
+  );
 }
-
-export default App
+export default App;
