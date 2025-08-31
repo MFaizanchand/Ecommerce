@@ -3,7 +3,19 @@ import "./HomePage.css";
 import Header from "../Components/Header";
 import { products } from "../../startingcode/data/products";
 function HomePage() {
+    fetch('http://localhost:3000/api/products')
+    .then((res) => {
+        return res.json(); // must return this
+    })
+    .then((data) => {
+        console.log(data); // now you see your products
+    })
+    .catch((err) => {
+        console.error("Error fetching products:", err);
+    });
+
   return (
+
     <>
       <Header />
       <div>
