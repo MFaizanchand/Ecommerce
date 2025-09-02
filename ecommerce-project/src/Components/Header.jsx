@@ -1,15 +1,18 @@
-import React from 'react'
-import './header.css'
-import { Link } from 'react-router'
-function Header() {
+import React from "react";
+import "./header.css";
+import { Link } from "react-router";
+function Header({ cart }) {
+  let totalQuantity = 0;
+  cart.forEach((item) => {
+    totalQuantity += item.quantity; // each cart item has a quantity
+    console.log(totalQuantity);
+  });
   return (
-     <div className="header">
+    <div className="header">
       <div className="left-section">
         <Link to="/" className="header-link">
-          <img className="logo"
-            src="images/logo-white.png" />
-          <img className="mobile-logo"
-            src="images/mobile-logo-white.png" />
+          <img className="logo" src="images/logo-white.png" />
+          <img className="mobile-logo" src="images/mobile-logo-white.png" />
         </Link>
       </div>
 
@@ -23,18 +26,17 @@ function Header() {
 
       <div className="right-section">
         <Link className="orders-link header-link" to="/orders">
-
           <span className="orders-text">Orders</span>
         </Link>
 
         <Link className="cart-link header-link" to="/checkout">
           <img className="cart-icon" src="images/icons/cart-icon.png" />
-          <div className="cart-quantity">3</div>
+          <div className="cart-quantity">{totalQuantity}</div>
           <div className="cart-text">Cart</div>
         </Link>
       </div>
     </div>
-  )
+  );
 }
 
-export default Header
+export default Header;
