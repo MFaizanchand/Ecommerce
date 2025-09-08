@@ -9,11 +9,13 @@ import axios from "axios";
 function App() {
   const [cart, setCart] = useState([]);
   useEffect(() => {
-    axios.get("/api/cart-items?expand=product").then((res) => {
-      setCart(res.data);
+    const getCartItem = async ()=> {
+const res = await axios.get("/api/cart-items?expand=product");
       console.log(res.data);
-    });
-  });
+      setCart(res.data)
+    }
+    getCartItem();
+  },[]);
   return (
     <Routes>
       <Route>

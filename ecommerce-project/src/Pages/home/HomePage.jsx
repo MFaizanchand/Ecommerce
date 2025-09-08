@@ -3,20 +3,18 @@ import "./HomePage.css";
 import axios from "axios";
 import Header from "../../Components/Header";
 import ProductsGrid from "./ProductsGrid";
-function HomePage({cart}) {
-
-  
+function HomePage({ cart }) {
   const [products, setProducts] = useState([]);
   useEffect(() => {
-    axios.get("/api/products").then((response) => {
+    const getHomedata = async () => {
+      const response = await axios.get("/api/products");
       console.log(response.data);
       setProducts(response.data);
-    });
-
-   
+    };
+    getHomedata();
   }, []);
 
-  return (    
+  return (
     <>
       <Header cart={cart} />
       <div>
