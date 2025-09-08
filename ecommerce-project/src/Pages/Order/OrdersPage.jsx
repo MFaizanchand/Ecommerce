@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react'
 import './OrdersPage.css';
 import axios from 'axios'
 import dayjs from 'dayjs'
-import Header from '../Components/Header';
+import Header from '../../Components/Header';
 function OrdersPage({cart}) {
   const [orders , setOrders] = useState([]);
 

@@ -1,3 +1,3 @@
-export function FormatMoney (amountcent) {
-  return `${(amountcent.priceCents / 100).toFixed(2)}`
+export function FormatMoney(amountCents) {
+  return `$${(amountCents / 100).toFixed(2)}`;
 }
