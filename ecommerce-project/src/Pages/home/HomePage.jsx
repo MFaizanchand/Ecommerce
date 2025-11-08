@@ -3,7 +3,7 @@ import "./HomePage.css";
 import axios from "axios";
 import Header from "../../Components/Header";
 import ProductsGrid from "./ProductsGrid";
-function HomePage({ cart }) {
+function HomePage({ cart , loadCart}) {
   const [products, setProducts] = useState([]);
   useEffect(() => {
     const getHomedata = async () => {
@@ -19,7 +19,7 @@ function HomePage({ cart }) {
       <Header cart={cart} />
       <div>
         <div className="home-page">
-          <ProductsGrid products={products} />
+          <ProductsGrid loadCart={loadCart} products={products} />
         </div>
       </div>
     </>
